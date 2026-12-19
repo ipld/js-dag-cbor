@@ -205,6 +205,15 @@ describe('dag-cbor', () => {
     }, /too many terminals/)
   })
 
+  test('reject non-bytes payload in CBOR tag 42', () => {
+    // d8 2a f6 = tag(42, null)
+    assert.throws(() => decode(bytes.fromHex('d82af6')), /Invalid CID for CBOR tag 42; expected bytes/)
+    // d8 2a 81 00 = tag(42, [0])
+    assert.throws(() => decode(bytes.fromHex('d82a8100')), /Invalid CID for CBOR tag 42; expected bytes/)
+    // d8 2a 00 = tag(42, 0)
+    assert.throws(() => decode(bytes.fromHex('d82a00')), /Invalid CID for CBOR tag 42; expected bytes/)
+  })
+
   test('reject bad CID lead-in', () => {
     // this is the same data as the CIDv1 produces but has the lead-in to the
     // CID replaced with 0x01 .......................  ↓↓ here
