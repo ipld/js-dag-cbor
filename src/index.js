@@ -118,6 +118,9 @@ export const encodeOptions = {
  */
 function cidDecoder (decode) {
   const bytes = /** @type {Uint8Array} */ (decode())
+  if (!(bytes instanceof Uint8Array)) {
+    throw new Error('Invalid CID for CBOR tag 42; expected bytes')
+  }
   if (bytes[0] !== 0) {
     throw new Error('Invalid CID for CBOR tag 42; expected leading 0x00')
   }
